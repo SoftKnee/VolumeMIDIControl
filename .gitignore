@@ -1,0 +1,9 @@
+/target/
+/.idea/
+/.vscode/
+/.env
+/.env.*
+/VolumeMIDIControl.settings.tsv
+/VolumeMIDIControl.settings.tsv.tmp
+*.exe
+*.pdb

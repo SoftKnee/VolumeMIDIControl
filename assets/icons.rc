@@ -1,0 +1,4 @@
+1 24 "assets/VolumeMIDIControl.manifest"
+101 ICON "assets/volume-midi-control.ico"
+102 ICON "assets/tray-dark.ico"
+103 ICON "assets/tray-light.ico"
