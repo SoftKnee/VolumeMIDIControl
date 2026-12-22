@@ -1,0 +1,37 @@
+name: Draft Windows release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  draft-release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install stable Rust
+        run: rustup toolchain install stable --profile minimal --target x86_64-pc-windows-msvc
+      - name: Verify tag matches the package version
+        run: |
+          $metadata = cargo +stable metadata --no-deps --locked --format-version 1 | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $package = $metadata.packages | Where-Object name -eq 'VolumeMIDIControl'
+          if ($env:GITHUB_REF_NAME -cne "v$($package.version)") {
+            throw "Release tag must match the Cargo package version."
+          }
+      - name: Test
+        run: cargo +stable test --locked
+      - name: Build Windows x64 executable
+        run: cargo +stable build --release --locked --target x86_64-pc-windows-msvc
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $archive = "VolumeMIDIControl-$tag-windows-x64.zip"
+          Compress-Archive -LiteralPath 'target/x86_64-pc-windows-msvc/release/VolumeMIDIControl.exe', 'LICENSE' -DestinationPath $archive
+          gh release create $tag $archive --draft --verify-tag --generate-notes --title "Volume MIDI Control $tag"

@@ -4,6 +4,10 @@ Volume MIDI Control is a native Rust app for the Windows tray. It maps MIDI hard
 
 ![Volume MIDI Control Settings showing MIDI input, mappings, and preferences](assets/settings.png)
 
+## Download
+
+Download the Windows x64 ZIP from [GitHub Releases](https://github.com/SoftKnee/VolumeMIDIControl-public/releases). Extract it to a folder where your user account can write, then run `VolumeMIDIControl.exe`.
+
 ## Build from source
 
 On Windows, install stable Rust with the MSVC toolchain and Visual Studio Build Tools with **Desktop development with C++** and a Windows SDK. The SDK supplies the resource compiler used to embed the app icons and manifest.
